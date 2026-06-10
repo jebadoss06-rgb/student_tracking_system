@@ -1,12 +1,264 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to doss the boss!</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Tracking System</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <h1>Welcome to doss the boss!</h1>
-    <p>This is a simple web page to welcome you to the world of doss the boss. Enjoy your stay!</p>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Student Tracking</div>
+      <nav class="nav">
+        <button class="nav-link is-active" data-view="students">Students</button>
+        <button class="nav-link" data-view="attendance">Attendance</button>
+        <button class="nav-link" data-view="grades">Grades</button>
+        <button class="nav-link" data-view="reports">Reports</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="pill">Demo UI (no backend)</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="title-group">
+          <h1 id="viewTitle">Students</h1>
+          <p id="viewSubtitle" class="subtitle">Manage student profiles and records.</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="seedDataBtn" class="btn btn-secondary" type="button">Reset mock data</button>
+        </div>
+      </header>
+
+      <!-- Students view -->
+      <section class="view is-active" data-view="students">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Student list</h2>
+            </div>
+            <div class="card-body">
+              <div class="toolbar">
+                <input id="studentSearch" class="input" placeholder="Search by name or email" />
+                <button id="exportBtn" class="btn btn-secondary" type="button">Export JSON</button>
+              </div>
+
+              <div id="studentTable" class="table"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Add student</h2>
+            </div>
+            <div class="card-body">
+              <form id="addStudentForm" class="form" autocomplete="off">
+                <label class="label">
+                  <span>Name</span>
+                  <input name="name" required class="input" placeholder="e.g., Alex Johnson" />
+                </label>
+                <label class="label">
+                  <span>Email</span>
+                  <input name="email" type="email" required class="input" placeholder="e.g., alex@example.com" />
+                </label>
+                <label class="label">
+                  <span>Class / Department</span>
+                  <input name="group" required class="input" placeholder="e.g., 10-A" />
+                </label>
+
+                <div class="form-actions">
+                  <button class="btn" type="submit">Add student</button>
+                </div>
+              </form>
+
+              <hr class="divider" />
+
+              <div class="muted">
+                Tip: Click a student row to edit details and manage their records.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="studentDetail" class="card card-spotlight hidden">
+          <div class="card-header">
+            <h2>Student details</h2>
+            <button id="closeStudentDetail" class="btn btn-tertiary" type="button">Close</button>
+          </div>
+          <div class="card-body">
+            <form id="studentDetailForm" class="form">
+              <input type="hidden" name="id" />
+              <div class="grid grid-3">
+                <label class="label">
+                  <span>Name</span>
+                  <input name="name" required class="input" />
+                </label>
+                <label class="label">
+                  <span>Email</span>
+                  <input name="email" type="email" required class="input" />
+                </label>
+                <label class="label">
+                  <span>Class / Department</span>
+                  <input name="group" required class="input" />
+                </label>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-secondary" id="saveStudentBtn" type="submit">Save changes</button>
+                <button class="btn btn-danger" id="deleteStudentBtn" type="button">Delete</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Attendance view -->
+      <section class="view" data-view="attendance">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Record attendance</h2>
+            </div>
+            <div class="card-body">
+              <form id="attendanceForm" class="form" autocomplete="off">
+                <label class="label">
+                  <span>Date</span>
+                  <input name="date" type="date" required class="input" />
+                </label>
+
+                <div class="label">
+                  <span>Student</span>
+                  <select name="studentId" required class="input"></select>
+                </div>
+
+                <div class="grid grid-3">
+                  <label class="radio">
+                    <input type="radio" name="status" value="Present" checked />
+                    <span>Present</span>
+                  </label>
+                  <label class="radio">
+                    <input type="radio" name="status" value="Absent" />
+                    <span>Absent</span>
+                  </label>
+                  <label class="radio">
+                    <input type="radio" name="status" value="Late" />
+                    <span>Late</span>
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn" type="submit">Save attendance</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Attendance history</h2>
+            </div>
+            <div class="card-body">
+              <div id="attendanceTable" class="table"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grades view -->
+      <section class="view" data-view="grades">
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h2>Update grades</h2>
+            </div>
+            <div class="card-body">
+              <form id="gradeForm" class="form" autocomplete="off">
+                <div class="label">
+                  <span>Student</span>
+                  <select name="studentId" required class="input"></select>
+                </div>
+
+                <div class="grid grid-3">
+                  <label class="label">
+                    <span>Subject</span>
+                    <input name="subject" required class="input" placeholder="e.g., Math" />
+                  </label>
+                  <label class="label">
+                    <span>Exam</span>
+                    <input name="exam" required class="input" placeholder="e.g., Midterm" />
+                  </label>
+                  <label class="label">
+                    <span>Score (0-100)</span>
+                    <input name="score" required type="number" min="0" max="100" step="1" class="input" />
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button class="btn" type="submit">Save grade</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Grades</h2>
+            </div>
+            <div class="card-body">
+              <div id="gradesSummary" class="summary"></div>
+              <div id="gradesTable" class="table"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reports view -->
+      <section class="view" data-view="reports">
+        <div class="grid grid-3">
+          <div class="card">
+            <div class="card-header"><h2>Total students</h2></div>
+            <div class="card-body">
+              <div id="kpiStudents" class="kpi">0</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2>Attendance records</h2></div>
+            <div class="card-body">
+              <div id="kpiAttendance" class="kpi">0</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2>Grades recorded</h2></div>
+            <div class="card-body">
+              <div id="kpiGrades" class="kpi">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <div class="card-header">
+            <h2>Top performers (by average score)</h2>
+          </div>
+          <div class="card-body">
+            <div id="topPerformers" class="table"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Data is stored in PostgreSQL via a Node/Express + Prisma API.
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="apiClient.js"></script>
+  <script>
+    // Configure API base URL to point to the Node.js server
+    window.API_BASE = 'http://localhost:3000';
+  </script>
+  <script src="app.js"></script>
 </body>
 </html>
+

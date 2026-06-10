@@ -1,0 +1,142 @@
+{
+  "students": [
+    {
+      "id": "stu_1",
+      "name": "Alex Johnson",
+      "email": "alex@example.com",
+      "group": "10-A"
+    },
+    {
+      "id": "stu_2",
+      "name": "Maria Fernandez",
+      "email": "maria@example.com",
+      "group": "10-B"
+    },
+    {
+      "id": "stu_3",
+      "name": "Priya Rao",
+      "email": "priya@example.com",
+      "group": "9-A"
+    }
+  ],
+  "attendance": [
+    {
+      "id": "att_1",
+      "date": "2026-05-21",
+      "studentId": "stu_1",
+      "status": "Present",
+      "ts": 0
+    },
+    {
+      "id": "att_2",
+      "date": "2026-05-21",
+      "studentId": "stu_2",
+      "status": "Late",
+      "ts": 0
+    },
+    {
+      "id": "att_3",
+      "date": "2026-05-21",
+      "studentId": "stu_3",
+      "status": "Absent",
+      "ts": 0
+    },
+
+    {
+      "id": "att_4",
+      "date": "2026-05-24",
+      "studentId": "stu_1",
+      "status": "Present",
+      "ts": 0
+    },
+    {
+      "id": "att_5",
+      "date": "2026-05-24",
+      "studentId": "stu_2",
+      "status": "Present",
+      "ts": 0
+    },
+    {
+      "id": "att_6",
+      "date": "2026-05-24",
+      "studentId": "stu_3",
+      "status": "Late",
+      "ts": 0
+    },
+
+    {
+      "id": "att_7",
+      "date": "2026-05-26",
+      "studentId": "stu_1",
+      "status": "Present",
+      "ts": 0
+    },
+    {
+      "id": "att_8",
+      "date": "2026-05-26",
+      "studentId": "stu_2",
+      "status": "Absent",
+      "ts": 0
+    },
+    {
+      "id": "att_9",
+      "date": "2026-05-26",
+      "studentId": "stu_3",
+      "status": "Present",
+      "ts": 0
+    }
+  ],
+  "grades": [
+    {
+      "id": "gr_1",
+      "studentId": "stu_1",
+      "subject": "Math",
+      "exam": "Midterm",
+      "score": 78,
+      "ts": 0
+    },
+    {
+      "id": "gr_2",
+      "studentId": "stu_1",
+      "subject": "Science",
+      "exam": "Unit test",
+      "score": 88,
+      "ts": 0
+    },
+
+    {
+      "id": "gr_3",
+      "studentId": "stu_2",
+      "subject": "Math",
+      "exam": "Midterm",
+      "score": 92,
+      "ts": 0
+    },
+    {
+      "id": "gr_4",
+      "studentId": "stu_2",
+      "subject": "English",
+      "exam": "Final",
+      "score": 85,
+      "ts": 0
+    },
+
+    {
+      "id": "gr_5",
+      "studentId": "stu_3",
+      "subject": "Science",
+      "exam": "Midterm",
+      "score": 73,
+      "ts": 0
+    },
+    {
+      "id": "gr_6",
+      "studentId": "stu_3",
+      "subject": "Math",
+      "exam": "Unit test",
+      "score": 79,
+      "ts": 0
+    }
+  ]
+}
+
