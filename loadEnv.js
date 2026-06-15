@@ -12,6 +12,7 @@ if (fs.existsSync(envPath)) {
   if (result?.error) throw result.error;
 }
 
+
 // Normalize DATABASE_URL for Prisma (some .env writers keep quotes).
 if (process.env.DATABASE_URL) {
   process.env.DATABASE_URL = String(process.env.DATABASE_URL).replace(/^"|"$/g, '');

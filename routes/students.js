@@ -12,12 +12,14 @@ router.get('/', async (req, res) => {
   res.json(students);
 });
 
+
 // POST /api/students
 router.post('/', async (req, res) => {
   const { name, email, group } = req.body || {};
   if (!name || !email || !group) {
     return res.status(400).json({ error: 'name, email, group are required' });
   }
+  
 
   // upsert by email if you want; currently create.
   const student = await prisma.student.create({

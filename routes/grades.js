@@ -18,6 +18,7 @@ router.get('/', async (req, res) => {
   res.json(rows);
 });
 
+
 // POST /api/grades
 router.post('/', async (req, res) => {
   const { studentId, subject, exam, score } = req.body || {};
