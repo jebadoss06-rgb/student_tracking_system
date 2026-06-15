@@ -33,6 +33,7 @@ function seedMockData() {
   const d3 = new Date(today);
   d3.setDate(today.getDate() - 1);
 
+  
   state.attendance = [
     { id: uid("att"), date: toISO(d1), studentId: s1.id, status: "Present", ts: Date.now() - 6000 },
     { id: uid("att"), date: toISO(d1), studentId: s2.id, status: "Late", ts: Date.now() - 5000 },
